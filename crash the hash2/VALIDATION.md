@@ -14,7 +14,7 @@ I used Brute It as the formatting reference for command explanations, relative i
 | Visual evidence | Compared all 19 room PNGs byte for byte with their originals. Each image is unique and linked from its task page. |
 | Digests | Reproduced all nine challenge digests from their published candidates with Python or OpenSSL. Confirmed that removing the leading `+` in Task 06 changes the digest. |
 | John formats and rules | Confirmed all five format names in John Jumbo and used `--stdout` to check that both `THM01` files, `l33t`, and `NT` produce the expected candidates. The two custom configurations emitted 5,153,632 and 21,296 variants for their respective test seeds. |
-| Hashcat | Checked mode `0` against the [Hashcat mode reference](https://hashcat.net/wiki/doku.php?id=example_hashes). Verified the original `r` rule and the reversed lyric against the captured result and MD5 digest. |
+| Hashcat | Confirmed raw MD5 in the installed Hashcat mode `0` module. Verified the original `r` rule and the reversed lyric against the captured result and MD5 digest. [Hashcat mode reference](https://hashcat.net/wiki/doku.php?id=example_hashes) |
 | Python scripts | Checked syntax and argument help, and compared both scripts byte for byte with the originals. Generated lists matched the saved 8,000,000-line phone lists with and without `+` and the 2,332-line sponsor list. |
 | Git scope | `git diff --check` passed. The comparison against `main` shows additions confined to the root README and room directory. The Brute It tree matches the source checkout. |
 
