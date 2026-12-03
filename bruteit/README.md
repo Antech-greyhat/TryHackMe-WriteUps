@@ -27,11 +27,19 @@ The scan showed SSH on `22/tcp` and HTTP on `80/tcp`. Nmap identified Apache and
 
 ![Nmap service rows showing SSH and HTTP](images/exposed-services.png)
 
-### Inspect the web application
+### Gobuster and HTTP directory discovery
 
-I used Gobuster’s `dir` mode for web content discovery. It requested candidate URL paths and reported the HTTP responses. A `301` marked a redirect that led to a login page. A `200` marked content the server returned successfully, and the `403` responses showed where the server refused access.
+I used Gobuster’s `dir` mode to check for web content beyond the default page. The run made HTTP `GET` requests for 4,613 candidate paths on the room’s web server. Its output showed how the server handled each reported request.
 
-![Directory discovery results showing redirect, success, and forbidden responses](images/http-responses.png)
+| Status | What it showed in this run |
+| --- | --- |
+| `301 Moved Permanently` | The server redirected the request to the slash-terminated version of the path. Following that redirect led to the login page. |
+| `200 OK` | The server returned the default index page. |
+| `403 Forbidden` | The server refused access to the requested resource. |
+
+![Gobuster results showing redirect, success, and forbidden responses](images/http-responses.png)
+
+### Inspect the login page source
 
 I opened the login page’s HTML using the browser’s **View Page Source** feature. A developer comment disclosed the administrator username. The browser received that comment even though it never appeared in the rendered page. Publishing account details in HTML gives a password guesser a known username to focus on.
 
@@ -39,7 +47,7 @@ I opened the login page’s HTML using the browser’s **View Page Source** feat
 
 ## Gaining Access
 
-### Web login and the exposed private key
+### Hydra and the web login
 
 I used Hydra to test password guesses against the web login. The application checked each guess, and Hydra’s summary reported one valid password. Strong, unique administrator passwords, multi-factor authentication, and login throttling address this stage. [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 
@@ -49,11 +57,15 @@ The authenticated page contained the web flag and linked to an RSA private key. 
 
 ![Link label for the RSA private key on the authenticated page](images/exposed-key-link.png)
 
-### Understand the offline key check
+### John the Ripper and the SSH key passphrase
 
-The private key was encrypted with a passphrase. My first run with John the Ripper interpreted the input as a different format and reported zero recoveries. I also used `ssh2john`, the format adapter for SSH private-key material. The later John the Ripper output identified the input as SSH private-key data and reported a recovered passphrase. Those guesses were checked against a local copy of the key, so the server’s login controls were outside that check.
+The private key was encrypted with a passphrase. My first John the Ripper run classified the input as CryptoSafe data. Its summary showed zero recoveries and 25 entries remaining under that format. The format label explains what the program was processing in that run.
 
 ![First offline attempt reporting zero recovered passwords](images/first-offline-result.png)
+
+`ssh2john` is the format adapter for encrypted SSH private-key data. The later John the Ripper run loaded one SSH key entry, labeled it a “password hash,” and reported `1g`, meaning one successful guess. The following SSH session confirmed that the recovered passphrase unlocked the key.
+
+![John the Ripper identifying one SSH private-key entry and reporting one recovery](images/ssh-key-result.png)
 
 ### Read the SSH session output
 
@@ -78,7 +90,11 @@ The SSH client prompted for the key passphrase, then displayed the Ubuntu welcom
 
 ### Exposure of the root password hash
 
-The unprivileged account had an overly broad `sudo` permission that exposed protected local password records. The root record contained a salted SHA-512-crypt hash. A salt makes accounts with the same password produce different hashes when their salts differ. I used John the Ripper again to check password guesses against the root hash offline, and it reported a match. The read permission was enough to expose material that could be tested outside the host’s login controls.
+The unprivileged account had an overly broad `sudo` permission that exposed protected local password records. The root record contained a salted SHA-512-crypt hash. A salt makes accounts with the same password produce different hashes when their salts differ. Read access alone exposed data that could be tested away from the host’s login controls.
+
+### John the Ripper and the root password hash
+
+John the Ripper identified this input as `sha512crypt`. It found a saved match in its local results and reported `1 password hash cracked, 0 left`. The result came from checking a Linux account’s password hash offline. The earlier John run checked a passphrase that protected an SSH private key.
 
 ![Summary reporting a recovered password for the root hash](images/root-password-result.png)
 
