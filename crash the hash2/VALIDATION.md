@@ -25,3 +25,21 @@ I used Brute It as the formatting reference for command explanations, relative i
 - The Task 06 record confirms success with a regenerated `numbers.txt`. The written `sed` alternative reproduces the same prefix using the saved digits-only list.
 - The earlier malformed Task 09 command appears in shell history. Its terminal output was unavailable.
 - Verification used the original files and local tools. The assigned CeWL endpoint and rendering on GitHub were unavailable during the audit.
+
+## Review order
+
+The phase branches use the prefix `docs/crack-hash2-`. Review the inspection branch against `main`, then each successive branch against its predecessor. The final branch contains the cumulative changes.
+
+| Branch suffix | Commit subject |
+| --- | --- |
+| `01-inspection` | docs: record Crack the Hash Level 2 source inspection |
+| `02-room` | docs: establish the Crack the Hash Level 2 room layout |
+| `03-documentation-style` | docs: define reproduction and evidence conventions |
+| `04-tasks` | docs: add all nine Crack the Hash Level 2 investigations |
+| `05-evidence` | docs: embed the original Password Advisor and terminal captures |
+| `06-resources` | docs: add original generators, rule files, and wordlist sources |
+| `07-troubleshooting` | docs: explain failed runs and evidence-backed corrections |
+| `08-root-index` | docs: index Brute It and Crack the Hash Level 2 |
+| `09-validation` | docs: record validation results and evidence limits |
+| `10-change-management` | docs: document the phase-by-phase review order |
+| `11-website-metadata` | docs: add room metadata for website integration |
