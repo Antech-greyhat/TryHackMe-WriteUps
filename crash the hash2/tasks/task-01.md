@@ -37,6 +37,16 @@ printf '%s' 'Zachariah1234*' | md5sum
 
 ![John loads one raw MD5 digest and records one match from the men's name list](../screenshots/task-01/solution.png)
 
+## Failed Attempts and Troubleshooting
+
+I first tried rule `N01` with the same name list and raw MD5 format.
+
+```bash
+john task1.txt --format=raw-MD5 --wordlist=wordlist.txt --rule=N01
+```
+
+John’s log says `No "N01" mode rules found` and records termination during setup. This error occurred before candidate testing. The later run supplied a configured `THM01` section.
+
 ## Lessons Learned
 
 I kept the name source and mutation separate. That made it possible to explain which part of the challenge suggested the base word and which part suggested the suffix.

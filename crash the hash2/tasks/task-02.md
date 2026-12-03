@@ -35,6 +35,10 @@ printf '%s' 'Angelita35!' | md5sum
 
 ![John records one raw MD5 match with the revised THM01 rule](../screenshots/task-02/solution.png)
 
+## Failed Attempts and Troubleshooting
+
+An earlier run used the same command shape and wordlist while `THM01` still contained Task 01's five-character suffix rule. The log records an exhaustive 5,153,632,000 candidate checks in one run and no recovery. The shorter configuration produced the exact three-character suffix `35!` on `Angelita`. A rule that always adds five characters could never generate that candidate from the original name.
+
 ## Lessons Learned
 
 A candidate list can contain the right base word and still miss the password. Here the same rule name referred to configurations with different suffix lengths, so checking the loaded configuration mattered.

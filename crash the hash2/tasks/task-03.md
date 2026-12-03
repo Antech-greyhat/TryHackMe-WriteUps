@@ -34,6 +34,17 @@ printf '%s' 'Tl@xc@l@ncing0' | md5sum
 
 ![John applies the l33t rule to SecLists cities.txt and records one raw MD5 match](../screenshots/task-03/solution.png)
 
+## Failed Attempts and Troubleshooting
+
+I built Mexico-specific town lists and tried `mexicotowns.txt` both with the Task 02 border rule and with John’s default wordlist behavior.
+
+```bash
+john task3.txt --format=Raw-MD5 --wordlist=mexicotowns.txt --rules=THM01
+john task3.txt --format=Raw-MD5 --wordlist=mexicotowns.txt
+```
+
+The log shows that both sessions finished without a recovery. I then changed both the source and mutation. The successful city-list entry and plaintext show that the match required substitutions within the name. The retained `mexico.txt` contains `Tlaxcalancingo`, and the attempted `mexicotowns.txt` lacks that exact entry.
+
 ## Lessons Learned
 
 The place-name clue gave me the candidate source. The policy clue gave me the transformation. Separating those decisions made it easier to revise my approach after the first runs.
