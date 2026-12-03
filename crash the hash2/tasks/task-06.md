@@ -46,6 +46,30 @@ printf '%s' '+17215440375' | md5sum
 
 ![Python generates eight million candidates with the plus prefix and John records one match](../screenshots/task-06/solution.png)
 
+## Failed Attempts and Troubleshooting
+
+My first three lists covered different representations. The John session log records the files and candidate counts and confirms that each run ended without a recovery.
+
+| Attempt | Wordlist | Candidate shape | Candidates tested | Result |
+| --- | --- | --- | --- | --- |
+| Subscriber number only | `numbers.txt` (first version) | `XXXXXXX` | 10,000,000 | No match |
+| Area code and subscriber number | `sm_numbers.txt` | `721XXXXXXX` | 8,000,000 | No match |
+| Country code and area code without punctuation | `international.txt` | `1721XXXXXXX` | 8,000,000 | No match |
+
+```bash
+john --format=Raw-MD5 --wordlist=numbers.txt --rules=none task6.txt
+john --format=Raw-MD5 --wordlist=sm_numbers.txt --rules=none task6.txt
+john --format=Raw-MD5 --wordlist=international.txt --rules=none task6.txt
+```
+
+The successful run regenerated `numbers.txt` with the plus sign. If the digits-only international file is already available, the following produces the same candidate strings. The screenshot shows the Python-generated `numbers.txt` run.
+
+```bash
+sed 's/^/+/' international.txt > plus_international.txt
+```
+
+The old and new versions of `numbers.txt` have the same name but contain different strings. The input sample and the generation transcript establish which version was successful.
+
 ## Lessons Learned
 
 The same digits spell different password strings when the input includes a literal prefix. Checking the first generated lines makes it possible to verify the format before running the comparison.

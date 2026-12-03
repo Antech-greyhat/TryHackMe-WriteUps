@@ -40,6 +40,10 @@ To display the recorded result from John's pot file, run `john --show --format=s
 
 ![John identifies a SHA-512 crypt record with 5,000 iterations and records one match](../screenshots/task-09/solution.png)
 
+## Failed Attempts and Troubleshooting
+
+Shell history shows an earlier command with `sha512crypt--wordlist` joined together. That spelling folds the wordlist flag into the format value. The captured run uses a space before `--wordlist` and John loads the expected format. The malformed invocation's output was unavailable.
+
 ## Lessons Learned
 
 A salt makes equal passwords produce different records when the salts differ, and the work factor increases the cost of each guess. A candidate wordlist can still contain the matching password.
