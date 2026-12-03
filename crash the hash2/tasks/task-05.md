@@ -6,6 +6,8 @@
 
 Jack Pott mentioned Adele and said his existing password was already long. The Password Advisor suggested reversing the character order. I treated a full lyric as one candidate so the spaces and each character's position would survive the transformation.
 
+![Password Advisor thread pointing to Adele's lyrics and reversing character order](../screenshots/task-05/advice.png)
+
 ## Hash Identification
 
 | Input | Digest | Format |
@@ -38,6 +40,8 @@ I reproduced the digest by passing the exact recovered text to MD5. The leading 
 ```bash
 printf '%s' 'uoy ot miws ot em rof peed oot ro ediw oot si revir oN' | md5sum
 ```
+
+![Hashcat reports one lyric and one reversal rule, then prints the digest and recovered line](../screenshots/task-05/solution.png)
 
 ## Lessons Learned
 

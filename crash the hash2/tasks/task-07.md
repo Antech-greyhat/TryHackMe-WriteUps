@@ -6,6 +6,8 @@
 
 Justin Thyme wanted to keep a common password while switching away from MD5. The Password Advisor mentioned the NIST competition and used the word “keccak” in its reply. That clue made the SHA-3 family a stronger candidate than the digest length alone.
 
+![Password Advisor clue pointing to the NIST SHA-3 competition and Keccak](../screenshots/task-07/advice.png)
+
 ## Hash Identification
 
 | Input | Digest size | Format |
@@ -35,6 +37,8 @@ John's terminal displayed `Raw-SHA3 [SHA3 512 32/64]`, `!@#redrose!@#`, and `1g`
 ```bash
 printf '%s' '!@#redrose!@#' | openssl dgst -sha3-512
 ```
+
+![John loads the SHA3-512 digest and recovers one unmodified RockYou entry](../screenshots/task-07/solution.png)
 
 ## Lessons Learned
 

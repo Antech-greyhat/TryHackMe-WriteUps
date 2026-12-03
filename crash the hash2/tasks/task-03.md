@@ -6,6 +6,8 @@
 
 Charlotte Ofreize mentioned a holiday in Mexico and a company password policy. The first reply suggested a town from the trip. The follow-up suggested freak or 1337 mutation, replacing letters with visually similar characters.
 
+![Password Advisor thread linking a Mexican town to leetspeak substitutions](../screenshots/task-03/advice.png)
+
 ## Hash Identification
 
 | Input | Digest | Format |
@@ -29,6 +31,8 @@ John reported `Tl@xc@l@ncing0` and `1g`. The two characters resembling `1` in th
 ```bash
 printf '%s' 'Tl@xc@l@ncing0' | md5sum
 ```
+
+![John applies the l33t rule to SecLists cities.txt and records one raw MD5 match](../screenshots/task-03/solution.png)
 
 ## Lessons Learned
 
