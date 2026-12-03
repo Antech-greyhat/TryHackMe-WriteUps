@@ -68,10 +68,11 @@ The following tools and technologies are used across different labs. Not every r
 | Network Analysis | Nmap, Wireshark |
 | Web Security | Burp Suite, browser developer tools |
 | Password Auditing | John the Ripper, Hashcat |
+| Authentication | Hydra, OpenSSH |
 | Enumeration | Gobuster, FFUF, Netcat |
 | Exploitation | Metasploit Framework |
 | Scripting | Python, Bash, PowerShell |
-| Supporting Resources | SecLists, CeWL, custom wordlists |
+| Supporting Resources | Mentalist, SecLists, RockYou, CeWL, custom wordlists |
 
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -136,6 +137,8 @@ Where applicable, this repository includes:
 Scripts are maintained as actual source files whenever possible, rather than only as screenshots or copied terminal output.
 
 Large generated wordlists and third-party resources are documented separately when redistribution is inappropriate or unnecessary.
+
+Crack the Hash Level 2 includes Python candidate generators, John the Ripper and Hashcat rules, and instructions for obtaining or generating wordlists. [Scripts](./crash%20the%20hash2/scripts/README.md) · [Rules](./crash%20the%20hash2/rules/README.md) · [Wordlists](./crash%20the%20hash2/wordlists/README.md)
 
 ## Documentation Philosophy
 
