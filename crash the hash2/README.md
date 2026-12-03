@@ -6,6 +6,20 @@ I worked through nine offline password-recovery exercises in the TryHackMe room.
 | --- | --- | --- | --- |
 | TryHackMe | Cryptography / Password Cracking | Completed | [Antech-greyhat](https://github.com/Antech-greyhat) |
 
+## Task index
+
+| Task | Hash format | Candidate strategy |
+| --- | --- | --- |
+| [01 · First-name border mutation](tasks/task-01.md) | Raw MD5 | Mentalist names and five-character suffixes |
+| [02 · Shorter border mutation](tasks/task-02.md) | Raw MD5 | Women's names and three-character borders |
+| [03 · Mexican town](tasks/task-03.md) | Raw MD5 | SecLists cities and leetspeak |
+| [04 · Mixed-case name](tasks/task-04.md) | Raw SHA-1 | Six name variants and case toggling |
+| [05 · Reversed lyric](tasks/task-05.md) | Raw MD5 | A single lyric and Hashcat reversal |
+| [06 · Phone number](tasks/task-06.md) | Raw MD5 | Eight million formatted subscriber numbers |
+| [07 · Common password](tasks/task-07.md) | SHA3-512 | RockYou with no mutations |
+| [08 · Sponsor-page word](tasks/task-08.md) | BLAKE2b-512 | CeWL and word repetition |
+| [09 · Salted password hash](tasks/task-09.md) | SHA-512 crypt | RockYou with no mutations |
+
 ## Room layout
 
 | Path | Purpose |
