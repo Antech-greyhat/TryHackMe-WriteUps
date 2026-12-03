@@ -6,6 +6,8 @@
 
 Crystal Ball wanted a memorable password. The Password Advisor suggested a phone number, and Crystal said she was from Sint Maarten. I used `1` and `721` for the country and area codes and investigated how the phone number would be written.
 
+![Password Advisor thread identifying a phone number and Sint Maarten](../screenshots/task-06/advice.png)
+
 ## Hash Identification
 
 | Input | Digest | Format |
@@ -41,6 +43,8 @@ The final run reported `+17215440375`, `1g`, and `Session completed`. The saved 
 ```bash
 printf '%s' '+17215440375' | md5sum
 ```
+
+![Python generates eight million candidates with the plus prefix and John records one match](../screenshots/task-06/solution.png)
 
 ## Lessons Learned
 

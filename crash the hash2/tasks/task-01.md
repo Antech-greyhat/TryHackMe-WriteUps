@@ -6,6 +6,8 @@
 
 John Neige said he normally used his son's name. The Password Advisor suggested adding digits and symbols at the beginning, end, or both. I started with men's first names and used that advice to choose a mutation.
 
+![Password Advisor post about a son's name and adding digits and symbols at its borders](../screenshots/task-01/advice.png)
+
 ## Hash Identification
 
 | Input | Digest | Format |
@@ -31,6 +33,8 @@ John reported `Zachariah1234*`, `1g`, and `Session completed`. The saved John re
 ```bash
 printf '%s' 'Zachariah1234*' | md5sum
 ```
+
+![John loads one raw MD5 digest and records one match from the men's name list](../screenshots/task-01/solution.png)
 
 ## Lessons Learned
 

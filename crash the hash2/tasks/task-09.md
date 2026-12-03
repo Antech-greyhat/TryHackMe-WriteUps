@@ -6,6 +6,8 @@
 
 Warren Peace argued that a strong hash and a salt were enough. The digest provided a password-hash record with enough structure to select the format before testing candidates.
 
+![Password Advisor exchange about a salted password hash](../screenshots/task-09/advice.png)
+
 ## Hash Identification
 
 | Input | Record layout | Format |
@@ -35,6 +37,8 @@ printf '%s\n' 'kakashi1' | openssl passwd -6 -salt 'kI6VJ0a31.SNRsLR' -stdin
 ```
 
 To display the recorded result from John's pot file, run `john --show --format=sha512crypt task9.txt`.
+
+![John identifies a SHA-512 crypt record with 5,000 iterations and records one match](../screenshots/task-09/solution.png)
 
 ## Lessons Learned
 

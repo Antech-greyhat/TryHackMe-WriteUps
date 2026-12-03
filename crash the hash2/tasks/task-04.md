@@ -6,6 +6,8 @@
 
 David Guettapan said he would use his name. The Password Advisor recommended case mutation, so I built a six-line list from his first name and surname. It included both orders, joined and spaced forms, and the individual names.
 
+![David's Password Advisor thread suggesting case mutation on his name](../screenshots/task-04/advice.png)
+
 ## Hash Identification
 
 | Input | Digest | Format |
@@ -26,6 +28,8 @@ john --wordlist=david.txt --rules=NT --stdout | head -n 20
 john --format=Raw-sha1 --wordlist=david.txt task4.txt --rules=NT
 ```
 
+![John stdout preview of case variants from the six-line name list](../screenshots/task-04/case-variant-preview.png)
+
 ## Results and Verification
 
 John reported `DavIDgUEtTApAn` and `1g`. The characters appear in the same order as `DavidGuettapan` and differ only in case. The terminal capture, John's saved result, and independent SHA-1 calculation agree.
@@ -33,6 +37,8 @@ John reported `DavIDgUEtTApAn` and `1g`. The characters appear in the same order
 ```bash
 printf '%s' 'DavIDgUEtTApAn' | sha1sum
 ```
+
+![John loads one raw SHA-1 digest and recovers the mixed-case name](../screenshots/task-04/solution.png)
 
 ## Lessons Learned
 

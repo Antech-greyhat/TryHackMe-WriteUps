@@ -6,6 +6,8 @@
 
 Robyn Banks was advised to pick a word from the linked sponsor page and repeat it two, three, four, or five times. The discussion also mentioned a SHA-3 finalist, the Password Hashing Competition winner's KDF, GNU core utilities, and WireGuard.
 
+![Password Advisor thread linking to the sponsor page and specifying two to five repetitions](../screenshots/task-08/advice.png)
+
 ## Hash Identification
 
 | Input | Digest size | Format |
@@ -39,6 +41,8 @@ printf '%s' 'hackinghackinghackinghacking' | b2sum -l 512
 ```
 
 To display the recorded result from John's pot file, run `john --show --format=Raw-Blake2 task8.txt`.
+
+![John identifies BLAKE2b-512 and matches a sponsor word repeated four times](../screenshots/task-08/solution.png)
 
 ## Lessons Learned
 

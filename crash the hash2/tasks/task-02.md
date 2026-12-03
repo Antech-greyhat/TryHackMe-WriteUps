@@ -6,6 +6,8 @@
 
 Levy Tate said he used his daughter's name. The Password Advisor pointed him to the same border mutation as in Task 01. I switched to a women's first-name list and ultimately narrowed the mutation to three characters.
 
+![Levy's Password Advisor post suggesting border mutation on a daughter's name](../screenshots/task-02/advice.png)
+
 ## Hash Identification
 
 | Input | Digest | Format |
@@ -29,6 +31,8 @@ The terminal reported `Angelita35!` and `1g`. That capitalization and suffix als
 ```bash
 printf '%s' 'Angelita35!' | md5sum
 ```
+
+![John records one raw MD5 match with the revised THM01 rule](../screenshots/task-02/solution.png)
 
 ## Lessons Learned
 
