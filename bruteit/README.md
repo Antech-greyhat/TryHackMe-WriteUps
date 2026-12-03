@@ -29,7 +29,7 @@ The scan showed SSH on `22/tcp` and HTTP on `80/tcp`. Nmap identified Apache and
 
 ### Gobuster and HTTP directory discovery
 
-I used Gobuster’s `dir` mode to check for web content beyond the default page. The run made HTTP `GET` requests for 4,613 candidate paths on the room’s web server. Its output showed how the server handled each reported request.
+I used `gobuster` in `dir` mode to check for web content beyond the default page. The terminal reported HTTP `GET` as the request method and 4,613 out of 4,613 candidates processed. The status codes show how the server handled the requests that appear in the results.
 
 | Status | What it showed in this run |
 | --- | --- |
@@ -37,7 +37,7 @@ I used Gobuster’s `dir` mode to check for web content beyond the default page.
 | `200 OK` | The server returned the default index page. |
 | `403 Forbidden` | The server refused access to the requested resource. |
 
-![Gobuster results showing redirect, success, and forbidden responses](images/http-responses.png)
+![Gobuster directory enumeration banner and the redirect, success, and forbidden results](images/http-responses.png)
 
 ### Inspect the login page source
 
@@ -49,9 +49,9 @@ I opened the login page’s HTML using the browser’s **View Page Source** feat
 
 ### Hydra and the web login
 
-I used Hydra to test password guesses against the web login. The application checked each guess, and Hydra’s summary reported one valid password. Strong, unique administrator passwords, multi-factor authentication, and login throttling address this stage. [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+I used `hydra` to test password guesses against the web login. The run held the account name fixed while the application evaluated each password guess. Hydra reported one valid password for the single target. Strong, unique administrator passwords, multi-factor authentication, and login throttling address this stage. [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 
-![Terminal summary reporting one valid web login](images/web-login-result.png)
+![Hydra version banner and summary reporting one valid web login](images/web-login-result.png)
 
 The authenticated page contained the web flag and linked to an RSA private key. A private key is itself a credential, so the web login exposed a separate way to authenticate to the Linux host. Keeping private keys out of web-served content addresses that exposure.
 
@@ -59,7 +59,7 @@ The authenticated page contained the web flag and linked to an RSA private key. 
 
 ### John the Ripper and the SSH key passphrase
 
-The private key was encrypted with a passphrase. My first John the Ripper run classified the input as CryptoSafe data. Its summary showed zero recoveries and 25 entries remaining under that format. The format label explains what the program was processing in that run.
+The private key was encrypted with a passphrase. My first run of `john`, the John the Ripper executable, classified the input as CryptoSafe data. Its summary showed zero recoveries and 25 entries remaining under that format.
 
 ![First offline attempt reporting zero recovered passwords](images/first-offline-result.png)
 
@@ -100,20 +100,20 @@ John the Ripper identified this input as `sha512crypt`. It found a saved match i
 
 ### Verify the root session
 
-I used `su` to switch accounts. It prompted for the target account’s password. After the switch, I checked the shell’s working directory and effective user.
+I used `su` to switch accounts. It prompted for the target account’s password. After the switch, I checked the working directory and effective user, then inspected the directory contents.
 
 ```text
 pwd
 whoami
+ls
+ls -la
 ```
 
-`pwd` still showed the unprivileged user’s home directory. `whoami` returned `root`, which confirmed the account switch. I then changed directories and confirmed access to the root flag.
+`pwd` still showed the unprivileged user’s home directory. `whoami` returned `root`, which confirmed the account switch. `ls` listed the visible files. In `ls -la`, `-l` added details such as ownership and permissions, and `-a` included hidden entries. I then changed directories and confirmed access to the root flag.
 
 | Command format | Where I used it |
 | --- | --- |
 | `cd <directory>` | Moved to the directory containing the root flag. |
-| `ls` | Listed files in the user and root sessions. |
-| `ls -la` | Displayed a long listing (`-l`) that included hidden entries (`-a`). |
 | `cat <file>` | Displayed each flag file after access was established. |
 
 ![The whoami command returning root](images/root-identity.png)
