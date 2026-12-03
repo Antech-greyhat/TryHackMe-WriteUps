@@ -18,12 +18,15 @@ The 40 hexadecimal characters encode 160 bits. The capture identifies raw SHA-1,
 
 ## Methodology and Execution
 
+I saved the six variants in [david.txt](../wordlists/david.txt).
+
 I used John's `NT` rule as a case toggler. The rule name refers to its original use. The `--format` option determines which algorithm John tests independently of the rule used to generate candidates.
 
 1. I previewed candidates with `--stdout` and checked that the rule produced mixed-case variants.
 2. I ran the same rule with the raw SHA-1 input.
 
 ```bash
+cp "$ROOM_DIR/wordlists/david.txt" .
 john --wordlist=david.txt --rules=NT --stdout | head -n 20
 john --format=Raw-sha1 --wordlist=david.txt task4.txt --rules=NT
 ```
