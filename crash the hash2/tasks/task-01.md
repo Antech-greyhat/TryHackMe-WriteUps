@@ -19,11 +19,12 @@ The 32 hexadecimal characters represent 128 bits. John loaded the input as raw M
 ## Methodology and Execution
 
 1. I exported a 1,000-entry men's first-name list from Mentalist as `wordlist.txt`. It included lowercase `zachariah`.
-2. I selected the five-character version of `THM01`. John's log recorded 5,153,632 rule expansions and the matching transformation `cAz"1234*"`. Here `c` capitalizes the word and `Az"1234*"` appends the literal suffix.
+2. I selected the five-character version of `THM01`. The [reconstructed configuration](../rules/task-01-thm01.conf) follows the original log's suffix expansions. John's log recorded 5,153,632 rule expansions and the matching transformation `cAz"1234*"`. Here `c` capitalizes the word and `Az"1234*"` appends the literal suffix.
 3. I tested the transformed candidates against one digest. The example uses a local working copy of the wordlist.
 
 ```bash
-john task1.txt --format=Raw-MD5 --wordlist=wordlist.txt --rules=THM01
+john --config="$ROOM_DIR/rules/task-01-thm01.conf" task1.txt \
+  --format=Raw-MD5 --wordlist=wordlist.txt --rules=THM01
 ```
 
 ## Results and Verification

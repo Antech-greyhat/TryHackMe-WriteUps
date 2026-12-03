@@ -18,10 +18,11 @@ John loaded one raw MD5 digest. Its 32-character hexadecimal encoding is compati
 
 ## Methodology and Execution
 
-I used `women.txt`, a 1,000-line list containing `angelita`. The recorded Task 02 rule capitalizes each name with `c` and adds three characters from the digits and symbols declared in each bracket set. Its append line uses `$` and its prepend line uses `^`. The successful append expansion was `c$3$5$!`.
+I used `women.txt`, a 1,000-line list containing `angelita`. The [original Task 02 rule](../rules/task-02-thm01.conf) capitalizes each name with `c` and adds three characters from the digits and symbols declared in each bracket set. Its append line uses `$` and its prepend line uses `^`. The successful append expansion was `c$3$5$!`.
 
 ```bash
-john task2.txt --format=Raw-MD5 --wordlist=women.txt --rules=THM01
+john --config="$ROOM_DIR/rules/task-02-thm01.conf" task2.txt \
+  --format=Raw-MD5 --wordlist=women.txt --rules=THM01
 ```
 
 ## Results and Verification

@@ -18,12 +18,12 @@ John loaded one raw MD5 digest. An independent check confirmed that the exact fo
 
 ## Methodology and Execution
 
-I used a Python generator to enumerate seven-digit subscriber numbers beginning with 2 through 9. For each first digit, `itertools.product` supplies all six-digit tails, retaining zeros. At the default prefix `+1721`, the script emits eight million lines, or `8 × 10⁶` candidates.
+I used the [original Python generator](../scripts/generate_phone_candidates.py) to enumerate seven-digit subscriber numbers beginning with 2 through 9. For each first digit, `itertools.product` supplies all six-digit tails, retaining zeros. At the default prefix `+1721`, the script emits eight million lines, or `8 × 10⁶` candidates.
 
 The terminal capture shows that I saved the prefixed output to `numbers.txt`. This reused the name of the first, seven-digit list. The commands below use the successful run's filename.
 
 ```bash
-python3 generate_phone_candidates.py -o numbers.txt
+python3 "$ROOM_DIR/scripts/generate_phone_candidates.py" -o numbers.txt
 head -n 3 numbers.txt
 john --format=Raw-MD5 --wordlist=numbers.txt --rules=none task6.txt
 ```
@@ -48,7 +48,7 @@ printf '%s' '+17215440375' | md5sum
 
 ## Lessons Learned
 
-The same digits spell different password strings when the input includes a literal prefix. I checked the first generated lines before comparing digests so I could see the format I was actually testing.
+The same digits spell different password strings when the input includes a literal prefix. Checking the first generated lines makes it possible to verify the format before running the comparison.
 
 ## References
 

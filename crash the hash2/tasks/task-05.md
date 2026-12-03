@@ -19,12 +19,12 @@ Hashcat loaded one digest and reported its raw-hash and unsalted optimizations. 
 ## Methodology and Execution
 
 1. I put the phrase `No river is too wide or too deep for me to swim to you` on one line in `test-lyrics.txt`.
-2. I used a one-line rule file, `reverse.rule`. Its lowercase `r` reverses each candidate character by character. `--stdout` shows the transformed candidate before any hashing.
+2. I used the one-line rule file [reverse.rule](../rules/reverse.rule). Its lowercase `r` reverses each candidate character by character. `--stdout` shows the transformed candidate before any hashing.
 3. I ran the straight dictionary attack. `-m 0` selects MD5, and `-r` tells Hashcat to transform each line with the rules in the named file.
 
 ```bash
-hashcat --stdout test-lyrics.txt -r reverse.rule
-hashcat -m 0 task5.txt test-lyrics.txt -r reverse.rule
+hashcat --stdout test-lyrics.txt -r "$ROOM_DIR/rules/reverse.rule"
+hashcat -m 0 task5.txt test-lyrics.txt -r "$ROOM_DIR/rules/reverse.rule"
 ```
 
 ## Results and Verification

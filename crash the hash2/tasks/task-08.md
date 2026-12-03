@@ -23,12 +23,12 @@ BLAKE2 descends from the BLAKE finalist. BLAKE2b is designed around 64-bit words
 ## Methodology and Execution
 
 1. I ran CeWL with `-d 0` to collect candidate words from the supplied sponsor page without following its links. Substitute the lab instance host for `LAB_HOST`. The captured candidate source had 583 lines.
-2. I fed `sponsors.txt` into the Python generator. It trims whitespace, skips blank lines, repeats each word two through five times without separators, and writes the first occurrence of each unique candidate. The generated list had 2,332 lines.
+2. I fed `sponsors.txt` into the [original Python generator](../scripts/generate_repeated_candidates.py). It trims whitespace, skips blank lines, repeats each word two through five times without separators, and writes the first occurrence of each unique candidate. The generated list had 2,332 lines.
 3. I passed `task8_wordlist.txt` to John. The terminal shows that filename. The list already contained the completed forms.
 
 ```bash
 cewl -d 0 -w sponsors.txt "http://${LAB_HOST}/rtfm.re/en/sponsors/index.html"
-python3 generate_repeated_candidates.py -i sponsors.txt -o task8_wordlist.txt
+python3 "$ROOM_DIR/scripts/generate_repeated_candidates.py" -i sponsors.txt -o task8_wordlist.txt
 john --format=Raw-Blake2 --wordlist=task8_wordlist.txt --rules=none task8.txt
 ```
 
