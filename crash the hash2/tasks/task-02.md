@@ -1,0 +1,39 @@
+# Task 02 — Three-character border mutation
+
+[Room index](../README.md)
+
+## Challenge Context and Advice
+
+Levy Tate said he used his daughter's name. The Password Advisor pointed him to the same border mutation as in Task 01. I switched to a women's first-name list and ultimately narrowed the mutation to three characters.
+
+## Hash Identification
+
+| Input | Digest | Format |
+| --- | --- | --- |
+| `task2.txt` | `7463fcb720de92803d179e7f83070f97` | John `Raw-MD5` |
+
+John loaded one raw MD5 digest. Its 32-character hexadecimal encoding is compatible with a 128-bit result, and rehashing the exact plaintext confirmed the format.
+
+## Methodology and Execution
+
+I used `women.txt`, a 1,000-line list containing `angelita`. The recorded Task 02 rule capitalizes each name with `c` and adds three characters from the digits and symbols declared in each bracket set. Its append line uses `$` and its prepend line uses `^`. The successful append expansion was `c$3$5$!`.
+
+```bash
+john task2.txt --format=Raw-MD5 --wordlist=women.txt --rules=THM01
+```
+
+## Results and Verification
+
+The terminal reported `Angelita35!` and `1g`. That capitalization and suffix also appear in John's saved result. This verification uses the challenge digest directly.
+
+```bash
+printf '%s' 'Angelita35!' | md5sum
+```
+
+## Lessons Learned
+
+A candidate list can contain the right base word and still miss the password. Here the same rule name referred to configurations with different suffix lengths, so checking the loaded configuration mattered.
+
+## References
+
+- [John the Ripper wordlist rule syntax](https://www.openwall.com/john/doc/RULES.shtml)
