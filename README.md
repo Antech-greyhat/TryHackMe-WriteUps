@@ -1,172 +1,95 @@
 # TryHackMe Write-Ups
 
-![TryHackMe](https://img.shields.io/badge/TryHackMe-Cybersecurity%20Labs-red?style=for-the-badge&logo=tryhackme&logoColor=white)
-![Penetration Testing](https://img.shields.io/badge/Focus-Penetration%20Testing-1677ff?style=for-the-badge&logo=kalilinux&logoColor=white)
-![Active Learning](https://img.shields.io/badge/Status-Active%20Learning-16a34a?style=for-the-badge&logo=github&logoColor=white)
+![A terminal display connects to a map of linked observations in a dark technical illustration](./assets/banners/security-lab.png)
 
-[![GitHub](https://img.shields.io/badge/GitHub-Antech--greyhat-181717?style=flat-square&logo=github)](https://github.com/Antech-greyhat)
-![Markdown](https://img.shields.io/badge/Documentation-Markdown-blue?style=flat-square&logo=markdown)
-![Linux](https://img.shields.io/badge/Platform-Linux-black?style=flat-square&logo=linux)
-![Python](https://img.shields.io/badge/Scripting-Python-3776AB?style=flat-square&logo=python&logoColor=white)
+**Hands-on cybersecurity lab notes by Antech**
 
----
+A collection of practical cybersecurity write-ups documenting my journey through TryHackMe. Each walkthrough records the evidence, commands, and reasoning behind the solution, including attempts that changed the approach.
 
-## `$ whoami`
+[![TryHackMe profile for r00tant3ch](https://img.shields.io/badge/TryHackMe-r00tant3ch-B91C1C?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/r00tant3ch)
+[![GitHub profile for Antech-greyhat](https://img.shields.io/badge/GitHub-Antech--greyhat-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Antech-greyhat)
 
-A collection of practical cybersecurity write-ups documenting my journey through [TryHackMe](https://tryhackme.com/).
-
-This repository serves as a technical learning journal and reference library, documenting hands-on security exercises, investigations, methodologies, tools, custom scripts, and lessons learned.
-
-The objective is not simply to complete rooms or obtain flags. It is to understand the techniques, investigate why they work, reproduce the results, and document the entire learning process.
-
-**Learn by doing. Understand by investigating. Document everything.**
-
-## Repository Objectives
-
-- Develop practical penetration testing and ethical hacking skills.
-- Understand networking, Linux, cryptography, web security, and system vulnerabilities.
-- Document security tools, commands, techniques, and workflows.
-- Build custom Python scripts and automation utilities.
-- Preserve troubleshooting experiences and failed approaches.
-- Maintain reproducible technical documentation.
-- Build a searchable knowledge base for continuous cybersecurity learning.
+[Room Directory](#room-directory) · [Technical Focus](#technical-focus) · [Documentation Standards](#documentation-standards) · [Custom Scripts & Resources](#custom-scripts--resources)
 
 ## Room Directory
 
-Each room has its own directory containing the relevant walkthroughs, screenshots, scripts, and supporting resources.
+Each room has a walkthrough with the commands, evidence, and supporting resources needed to follow the lab.
+
+<!-- BEGIN ROOM DIRECTORY -->
 
 | Room | Category | Status | Write-up |
 | --- | --- | :---: | --- |
 | Brute It | Enumeration / Password Cracking | Completed | [Brute It write-up](./bruteit/README.md) |
 | Crack the Hash Level 2 | Cryptography / Password Cracking | Completed | [Crack the Hash Level 2 write-up](./crash%20the%20hash2/README.md) |
-| *More rooms coming* | — | — | — |
+| OhSINT | Open-source intelligence (OSINT) | Completed | [OhSINT write-up](./ohsint/README.md) |
 
-> Room documentation is added and updated as I progress through TryHackMe.
+<!-- END ROOM DIRECTORY -->
+
+A new top-level room directory appears here after a push to `main` if its `README.md` links to the TryHackMe room. Add an optional `metadata.json` to set the display title, category, and status. [Room directory workflow](./.github/workflows/update-room-directory.yml)
 
 ## Technical Focus
 
-The challenges documented here cover different areas of cybersecurity.
+![Three connected panels depict a network route, a key, and a magnifier over a document](./assets/banners/technical-focus.png)
 
-![Networking](https://img.shields.io/badge/Networking-0A66C2?style=flat-square&logo=cisco&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Cryptography](https://img.shields.io/badge/Cryptography-6A5ACD?style=flat-square&logo=letsencrypt&logoColor=white)
-![Web Security](https://img.shields.io/badge/Web%20Security-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)
-![Password Auditing](https://img.shields.io/badge/Password%20Auditing-333333?style=flat-square&logo=keycdn&logoColor=white)
-![Reconnaissance](https://img.shields.io/badge/Reconnaissance-1677FF?style=flat-square&logo=target&logoColor=white)
-![Privilege Escalation](https://img.shields.io/badge/Privilege%20Escalation-8B0000?style=flat-square&logo=hackthebox&logoColor=white)
-![Python Automation](https://img.shields.io/badge/Python%20Automation-3776AB?style=flat-square&logo=python&logoColor=white)
-
-Topics will vary depending on the room and its learning objectives.
-
-## Tools & Technologies
-
-The following tools and technologies are used across different labs. Not every room requires every tool.
-
-| Area | Tools / Technologies |
+| Focus | What the write-ups cover |
 | --- | --- |
-| Operating Systems | Kali Linux, Linux, Windows |
-| Network Analysis | Nmap, Wireshark |
-| Web Security | Burp Suite, browser developer tools |
-| Password Auditing | John the Ripper, Hashcat |
-| Authentication | Hydra, OpenSSH |
-| Enumeration | Gobuster, FFUF, Netcat |
-| Exploitation | Metasploit Framework |
-| Scripting | Python, Bash, PowerShell |
-| Supporting Resources | Mentalist, SecLists, RockYou, CeWL, custom wordlists |
+| Open-source intelligence (OSINT) | Image metadata, public account correlation, Wi-Fi observations, and browser page source. |
+| Network and web security | Service discovery, HTTP responses, and web application enumeration. |
+| Cryptography and password auditing | Hash identification, offline candidate testing, and password mutation rules. |
+| Linux and privilege escalation | SSH authentication, file permissions, and the conditions that allow a user to gain additional privileges. |
+| Security automation | Python and shell commands that reproduce analysis, generate candidates, and verify results. |
 
-![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-121011?style=flat-square&logo=gnubash&logoColor=white)
-![Nmap](https://img.shields.io/badge/Nmap-214478?style=flat-square)
-![Burp Suite](https://img.shields.io/badge/Burp_Suite-FF6633?style=flat-square&logo=burpsuite&logoColor=white)
-![Metasploit](https://img.shields.io/badge/Metasploit-2596CD?style=flat-square&logo=metasploit&logoColor=white)
-![Hashcat](https://img.shields.io/badge/Hashcat-333333?style=flat-square)
-![John the Ripper](https://img.shields.io/badge/John_the_Ripper-333333?style=flat-square)
+### Tools & Technologies
+
+| Area | Tools and resources |
+| --- | --- |
+| Operating systems | Kali Linux, Linux, Windows |
+| Network analysis and enumeration | Nmap, Wireshark, Gobuster, FFUF, Netcat |
+| Web security | Burp Suite, browser developer tools |
+| OSINT and metadata | ExifTool, WiGLE, GitHub, WordPress |
+| Password auditing and authentication | John the Ripper, Hashcat, Hydra, OpenSSH |
+| Exploitation framework | Metasploit Framework |
+| Scripting | Python, Bash, PowerShell |
+| Candidate generation and wordlists | Mentalist, SecLists, RockYou, CeWL, custom wordlists |
 
 ## Documentation Standards
 
-Every room follows a consistent documentation approach while allowing flexibility for different challenge types.
+| Section | What to look for |
+| --- | --- |
+| Challenge Context | The lab objective, starting material, and original clues. |
+| Analysis and Methodology | What the clues suggest and why a particular tool or technique fits. |
+| Execution | Reproducible commands, configuration, and a description of the output. |
+| Results and Verification | Screenshots, terminal output, and the checks that support each finding. |
+| Troubleshooting | Failed attempts, error messages, and the adjustments that resolved them. |
+| Lessons Learned and References | Security implications, practical takeaways, and source documentation. |
 
-| Step | Section | What it covers |
-| --- | --- | --- |
-| 01 | Challenge Context | Introduction to the room, objectives, and relevant challenge information. |
-| 02 | Advice & Hints | Original challenge clues, screenshots, and technical interpretation. |
-| 03 | Initial Analysis | Investigation of the target, hash identification, services, technologies, and potential attack vectors. |
-| 04 | Methodology | Explanation of the selected approach and the reasoning behind technical decisions. |
-| 05 | Execution | Actual commands, configurations, scripts, and procedures used during the investigation. |
-| 06 | Results & Verification | Evidence of successful execution and verification of the findings. |
-| 07 | Troubleshooting | Failed attempts, errors, unexpected behavior, corrections, and alternative approaches. |
-| 08 | Lessons Learned | Important technical concepts and practical knowledge gained. |
-| 09 | References | Official documentation, tool references, and relevant technical resources. |
+The write-ups link to external sources when they provide context and identify limits in the evidence when they affect a finding.
 
-## Repository Organization
-
-A typical room directory follows this structure:
+### Repository Organization
 
 ```text
 room-name/
-├── README.md
-├── tasks/
-│   ├── task-01.md
-│   ├── task-02.md
-│   └── ...
-├── screenshots/
-│   ├── task-01/
-│   ├── task-02/
-│   └── ...
-├── scripts/
-│   └── ...
-└── wordlists/
-    └── README.md
+├── README.md         # Room walkthrough or index
+├── metadata.json     # Optional room-directory details
+├── tasks/            # Separate pages for multi-task rooms
+├── images/           # Screenshots and other evidence
+├── scripts/          # Reusable tooling
+├── rules/            # Password-auditing rules
+└── wordlists/        # Wordlist sources and instructions
 ```
 
-Directories are included where necessary. Each room maintains its own supporting material to keep the repository organized and easy to navigate.
+Some rooms use a `screenshots/` directory for their evidence. Each room includes the directories it needs.
 
 ## Custom Scripts & Resources
 
-Some challenges require custom tooling beyond standard security utilities.
-
-Where applicable, this repository includes:
-
-- Python automation and utility scripts.
-- Custom wordlist generators.
-- Password mutation rules.
-- Supporting configurations.
-- Reusable commands and technical notes.
-
-Scripts are maintained as actual source files whenever possible, rather than only as screenshots or copied terminal output.
+Crack the Hash Level 2 includes Python candidate generators, John the Ripper and Hashcat rules, and instructions for obtaining or generating wordlists. [Scripts](./crash%20the%20hash2/scripts/README.md) · [Rules](./crash%20the%20hash2/rules/README.md) · [Wordlists](./crash%20the%20hash2/wordlists/README.md)
 
 Large generated wordlists and third-party resources are documented separately when redistribution is inappropriate or unnecessary.
 
-Crack the Hash Level 2 includes Python candidate generators, John the Ripper and Hashcat rules, and instructions for obtaining or generating wordlists. [Scripts](./crash%20the%20hash2/scripts/README.md) · [Rules](./crash%20the%20hash2/rules/README.md) · [Wordlists](./crash%20the%20hash2/wordlists/README.md)
-
-## Documentation Philosophy
-
-**Reproducibility over shortcuts. Understanding over memorization. Evidence over assumptions.**
-
-The write-ups aim to preserve the actual problem-solving process, including unsuccessful attempts and the corrections that eventually led to a solution.
-
-Commands and results are documented from practical execution. External resources are credited, and uncertain findings are not presented as verified facts.
-
 ## Disclaimer
 
-This repository is intended for educational purposes, authorized cybersecurity training, and responsible security research.
-
-All practical exercises should be performed only in designated training environments or against systems for which explicit authorization has been granted.
-
-The author does not endorse unauthorized access, malicious activity, or misuse of the techniques documented here.
-
----
+These write-ups are for education and authorized cybersecurity training. Run the exercises in the designated labs or on systems you have explicit authorization to test.
 
 ## Author
 
-**Antech**
-
-[![GitHub](https://img.shields.io/badge/GitHub-Antech--greyhat-181717?style=flat-square&logo=github)](https://github.com/Antech-greyhat)
-[![TryHackMe](https://img.shields.io/badge/TryHackMe-Platform-red?style=flat-square&logo=tryhackme&logoColor=white)](https://tryhackme.com/)
-
-*Documenting the process. Understanding the techniques. Building practical security skills.*
-
----
-
-*Maintained by Antech · TryHackMe Write-Ups*
+**Antech** · [TryHackMe · r00tant3ch](https://tryhackme.com/p/r00tant3ch) · [GitHub · Antech-greyhat](https://github.com/Antech-greyhat)
