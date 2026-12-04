@@ -184,8 +184,13 @@ The README screenshot in [Question 4](#4-what-is-his-personal-email-address) con
 
 ![WordPress page source showing the highlighted password clue inside a paragraph styled with white text](images/wordpress-source.png)
 
-## What the evidence establishes
+## Cybersecurity lessons learned
 
-The strongest links in this investigation are the README naming the X handle, the README linking to the blog, and the exact BSSID shared by a post and a WiGLE record. The avatar, email and travel destination each come from the relevant primary page. The room demonstrates how to record what a source actually says or shows. A self-reported hometown, a dated travel post, a network observation, and coordinates embedded in a JPEG each support a different claim.
+- **Review metadata before publishing.** The JPEG carried a username and GPS coordinates alongside the visible image. Check the actual file you intend to share, remove unnecessary metadata from a publication copy, and inspect the export again. Preserve the original separately if it is evidence. [ExifTool documentation](https://exiftool.org/exiftool_pod.html)
+- **Audit what public sources reveal together.** The GitHub README connected a handle, a personal email address, and a blog. Combined with public posts, those details give someone material for convincing impersonation or phishing. When publishing on behalf of a project, use a dedicated contact address and review which personal profiles and location details the project links to.
+- **Record the source, date, and limits of each finding.** The GitHub README gives a self-reported hometown. The WordPress post describes travel at the time it was written. The exact BSSID match ties the X post to a dated Wi-Fi observation. In a security report, preserve the URL, the time you collected the evidence, and the observation date where available so a reviewer can judge what each source supports.
+- **Treat secrets sent to a browser as exposed.** The blog delivered the password clue in its HTML, and the text color changed only its appearance. Keep credentials server-side and check the responses your application actually serves. If a real credential is exposed this way, revoke or rotate it and review related access logs. [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
 
-The same checks apply when publishing your own material. Inspect exported images for location and author metadata, review public README files for contact information, and examine the HTML a site delivers for data that should stay on the server. [ExifTool documentation](https://exiftool.org/exiftool_pod.html)
+## Conclusion
+
+One metadata field was enough to connect the JPEG to the challenge persona’s public profiles. Direct links between pages and an exact BSSID match let me verify the pivots and answer the seven questions. In a real exposure assessment, I would report this evidence chain alongside the controls that would have interrupted it, starting with reviewing the exported image and removing secrets from the content served to browsers.
