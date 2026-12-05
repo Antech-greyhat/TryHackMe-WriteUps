@@ -1,0 +1,83 @@
+Contributing to TryHackMe Write-Ups
+
+1. Prepare the write-up
+
+Put each new room in its own top-level folder. Use the TryHackMe room slug
+for the folder name when practical. For changes to a published room, use
+its existing folder.
+
+Include a README.md with the official TryHackMe room link, an introduction
+explaining the objective and clues, a walkthrough, lessons learned, and a
+conclusion. Explain how each command, search, or clue led to the result.
+Credit archives, tools, and other write-ups where you use them.
+
+Store screenshots and supporting evidence in the room folder. Link to them
+with relative paths and descriptive captions or alt text. Check screenshots
+for credentials and personal information before sharing them. Include the
+files the reader needs to follow the write-up.
+
+2. Add room metadata
+
+Include a metadata.json alongside the README.md for every new room. Use the
+official title and room URL. Choose a category that matches the walkthrough
+and a status that reflects the work, such as Documented or Completed.
+
+{
+  "title": "Room Name",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/room-slug",
+  "category": "Open-source intelligence (OSINT)",
+  "status": "Documented",
+  "readme": "README.md"
+}
+
+The room directory workflow discovers the room through the TryHackMe link
+in its README.md. It uses title, category, and status from metadata.json to
+label the row when it updates the root README on main.
+
+3. Create a branch from current main
+
+Fork Antech-greyhat/TryHackMe-WriteUps on GitHub. Replace YOUR-USERNAME with
+your account name and room-slug with the room folder name and branch suffix.
+Run the commands from the repository root after cloning. Add the upstream
+remote once per clone.
+
+    git clone https://github.com/YOUR-USERNAME/TryHackMe-WriteUps.git
+    cd TryHackMe-WriteUps
+    git remote add upstream https://github.com/Antech-greyhat/TryHackMe-WriteUps.git
+    git fetch upstream main
+    git status --short
+    git switch -c feat/room-slug upstream/main
+
+If you already use sparse checkout, include the room before adding files.
+
+    git sparse-checkout add "room-slug"
+
+Sparse checkout keeps older rooms tracked while omitting their files from
+your working tree. For a storage-conscious first checkout, use
+--filter=blob:none --no-checkout with git clone, then run
+git sparse-checkout set --cone "room-slug" before switching to the branch.
+
+4. Review, commit, and open a pull request
+
+From the repository root, validate the metadata and stage the room folder.
+
+    python3 -m json.tool "room-slug/metadata.json"
+    git add -- "room-slug/"
+    git diff --cached --check
+    git diff --cached --name-status
+
+Inspect the staged paths before committing. D means deletion. Investigate
+any unexpected deletion or change outside the room.
+
+    git commit -m "Add room-slug write-up"
+    git fetch upstream main
+    git diff --name-status upstream/main...HEAD
+
+Check the full branch diff for unrelated changes before pushing.
+
+    git push -u origin feat/room-slug
+
+Open a pull request from your fork against main in
+Antech-greyhat/TryHackMe-WriteUps. Summarize the room and review the
+Files changed tab for the README, metadata, and supporting evidence.

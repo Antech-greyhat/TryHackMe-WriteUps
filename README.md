@@ -9,7 +9,7 @@ A collection of practical cybersecurity write-ups documenting my journey through
 [![TryHackMe profile for r00tant3ch](https://img.shields.io/badge/TryHackMe-r00tant3ch-B91C1C?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/r00tant3ch)
 [![GitHub profile for Antech-greyhat](https://img.shields.io/badge/GitHub-Antech--greyhat-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Antech-greyhat)
 
-[Room Directory](#room-directory) · [Technical Focus](#technical-focus) · [Documentation Standards](#documentation-standards) · [Custom Scripts & Resources](#custom-scripts--resources)
+[Room Directory](#room-directory) · [Technical Focus](#technical-focus) · [Documentation Standards](#documentation-standards) · [Custom Scripts & Resources](#custom-scripts--resources) · [Contributing](./rules.txt)
 
 ## Room Directory
 
@@ -27,7 +27,7 @@ Each room has a walkthrough with the commands, evidence, and supporting resource
 
 <!-- END ROOM DIRECTORY -->
 
-A new top-level room directory appears here after a push to `main` if its `README.md` links to the TryHackMe room. Add an optional `metadata.json` to set the display title, category, and status. [Room directory workflow](./.github/workflows/update-room-directory.yml)
+A new top-level room directory appears here after a push to `main` if its `README.md` links to the TryHackMe room. Include `metadata.json` with each new room to set its display title, category, and status. [Room directory workflow](./.github/workflows/update-room-directory.yml)
 
 ## Technical Focus
 
@@ -72,7 +72,7 @@ The write-ups link to external sources when they provide context and identify li
 ```text
 room-name/
 ├── README.md         # Room walkthrough or index
-├── metadata.json     # Optional room-directory details
+├── metadata.json     # Room directory details
 ├── tasks/            # Separate pages for multi-task rooms
 ├── images/           # Screenshots and other evidence
 ├── scripts/          # Reusable tooling
