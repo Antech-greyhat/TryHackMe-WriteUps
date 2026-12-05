@@ -22,6 +22,7 @@ Each room has a walkthrough with the commands, evidence, and supporting resource
 | Brute It | Enumeration / Password Cracking | Completed | [Brute It write-up](./bruteit/README.md) |
 | Crack the Hash Level 2 | Cryptography / Password Cracking | Completed | [Crack the Hash Level 2 write-up](./crash%20the%20hash2/README.md) |
 | OhSINT | Open-source intelligence (OSINT) | Completed | [OhSINT write-up](./ohsint/README.md) |
+| The Brochure | Open-source intelligence (OSINT) | Documented | [The Brochure write-up](./The%20bronchure/README.md) |
 
 <!-- END ROOM DIRECTORY -->
 
