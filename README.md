@@ -6,8 +6,8 @@
 
 A collection of practical cybersecurity write-ups documenting my journey through TryHackMe. Each walkthrough records the evidence, commands, and reasoning behind the solution, including attempts that changed the approach.
 
-[![TryHackMe profile for r00tant3ch](https://img.shields.io/badge/TryHackMe-r00tant3ch-B91C1C?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/r00tant3ch)
-[![GitHub profile for Antech-greyhat](https://img.shields.io/badge/GitHub-Antech--greyhat-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Antech-greyhat)
+[![TryHackMe profile for r00tant3ch](https://img.shields.io/badge/TryHackMe-r00tant3ch-222A3C?style=for-the-badge&logo=tryhackme&logoColor=A2E92E&labelColor=1C222F)](https://tryhackme.com/p/r00tant3ch)
+[![GitHub profile for Antech-greyhat](https://img.shields.io/badge/GitHub-Antech--greyhat-222A3C?style=for-the-badge&logo=github&logoColor=F9F9FB&labelColor=1C222F)](https://github.com/Antech-greyhat)
 
 [Room Directory](#room-directory) · [Technical Focus](#technical-focus) · [Documentation Standards](#documentation-standards) · [Custom Scripts & Resources](#custom-scripts--resources) · [Contributing](./rules.txt)
 
