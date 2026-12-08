@@ -1,0 +1,8 @@
+{
+  "title": "Ice",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/ice",
+  "category": "Windows / Network Service Security",
+  "status": "Documented",
+  "readme": "README.md"
+}

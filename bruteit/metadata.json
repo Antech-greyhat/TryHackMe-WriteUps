@@ -3,6 +3,6 @@
   "platform": "TryHackMe",
   "roomUrl": "https://tryhackme.com/room/bruteit",
   "category": "Enumeration / Password Cracking",
-  "status": "Completed",
+  "status": "Documented",
   "readme": "README.md"
 }
