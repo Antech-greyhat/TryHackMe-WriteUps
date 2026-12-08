@@ -1,0 +1,8 @@
+{
+  "title": "Blue",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/blue",
+  "category": "Windows / SMB Security",
+  "status": "Documented",
+  "readme": "README.md"
+}
