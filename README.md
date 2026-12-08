@@ -19,6 +19,7 @@ Each room has a walkthrough with the commands, evidence, and supporting resource
 
 | Room | Category | Status | Write-up |
 | --- | --- | :---: | --- |
+| Blue | Windows / SMB Security | Documented | [Blue write-up](./Blue/README.md) |
 | Brute It | Enumeration / Password Cracking | Completed | [Brute It write-up](./bruteit/README.md) |
 | Crack the Hash Level 2 | Cryptography / Password Cracking | Completed | [Crack the Hash Level 2 write-up](./crash%20the%20hash2/README.md) |
 | Letter | Open-source intelligence (OSINT) | Documented | [Letter write-up](./letter/README.md) |
