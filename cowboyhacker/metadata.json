@@ -1,0 +1,8 @@
+{
+  "title": "Bounty Hacker",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/cowboyhacker",
+  "category": "Enumeration / Linux Privilege Escalation",
+  "status": "Documented",
+  "readme": "README.md"
+}
