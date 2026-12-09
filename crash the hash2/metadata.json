@@ -3,7 +3,7 @@
   "platform": "TryHackMe",
   "roomUrl": "https://tryhackme.com/room/crackthehashlevel2",
   "category": "Cryptography / Password Cracking",
-  "status": "Completed",
+  "status": "Documented",
   "author": "Antech-greyhat",
   "taskCount": 9,
   "readme": "README.md",
