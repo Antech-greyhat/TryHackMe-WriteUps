@@ -1,0 +1,8 @@
+{
+  "title": "Simple CTF",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/easyctf",
+  "category": "Linux / Web Application Security",
+  "status": "Documented",
+  "readme": "README.md"
+}
