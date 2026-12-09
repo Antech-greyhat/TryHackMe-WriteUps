@@ -12,7 +12,7 @@ Bounty Hacker asks you to identify the services on a lab machine, determine who 
 
 ## Tools and connection
 
-Deploy the target from the TryHackMe room. You can reach its assigned IP address from the browser-based AttackBox or from your own machine over the TryHackMe VPN. `ROOM_IP` stands for that session-specific address. The published captures mask session addresses, answer values, credentials, and the arguments used for password guessing and starting the privileged shell.
+I used OpenVPN to connect to the TryHackMe lab network. The VPN gave my terminal a route to the room machine's private address, represented here as `ROOM_IP`. The published captures mask session addresses, answer values, credentials, and the arguments used for password guessing and starting the privileged shell.
 
 | Tool | How I used it |
 | --- | --- |
@@ -61,7 +61,9 @@ The `ftp` client received a `220` greeting identifying vsftpd. FTP stands for Fi
 
 ### 3. Inspect the FTP files and identify the account clue
 
-The FTP directory listing showed `task.txt` and `locks.txt`. The first was a short note with two tasks, “Protect Vicious” and “Plan for Red Eye pickup on the moon.” A signature on the last line provided a likely Linux account name. SSH was already visible in the Nmap results, so the signature gave me a concrete hypothesis about whose login to check. The successful SSH session later confirmed the match.
+My session notes place the FTP listing in `/home/<account>`, with the account name masked. I read `task.txt` in the FTP client and downloaded `locks.txt` locally.
+
+The task note listed “Protect Vicious” and “Plan for Red Eye pickup on the moon.” A signature on the last line provided a likely Linux account name. SSH was already visible in the Nmap results, so the signature gave me a concrete hypothesis about whose login to check. The successful SSH session later confirmed the match.
 
 | FTP client command | What it showed |
 | --- | --- |
@@ -84,7 +86,9 @@ The FTP directory listing showed `task.txt` and `locks.txt`. The first was a sho
 
 ### 4. Read the Hydra result
 
-Hydra 9.7 tested the candidate account against the SSH service using `locks.txt` as the password source. It held the account name fixed and the log counted 26 candidate combinations. This was online password guessing because the SSH server evaluated the authentication attempts.
+A typo involving the password file caused a failed attempt. I also tried `Viscous` as the SSH username, which was incorrect.
+
+In the captured run, Hydra 9.7 checked the candidates from the downloaded `locks.txt` against the account named in the task note. The log counted 26 candidate combinations. This was online password guessing because the SSH server evaluated the authentication attempts.
 
 | Log entry | What it means |
 | --- | --- |
@@ -99,7 +103,7 @@ Hydra 9.7 tested the candidate account against the SSH service using `locks.txt`
 
 ### 5. Confirm SSH access and read the user flag
 
-SSH (Secure Shell) provides an encrypted remote terminal. On the first OpenSSH connection, the client displayed an unfamiliar ED25519 host key, which identifies the server. I accepted it in the lab and the client saved it to its known-hosts list. The account password prompt followed, and the Ubuntu 20.04.6 LTS welcome banner and working shell confirmed that the password was accepted. The client warned that the session lacked post-quantum key exchange, and Ubuntu reported a failed release-metadata request. The session remained usable.
+SSH (Secure Shell) provides an encrypted remote terminal. On the first OpenSSH connection, the client displayed an unfamiliar ED25519 host key, which identifies the server. I accepted it on first use in the lab and the client saved it to its known-hosts list. I skipped independent verification of the fingerprint. The account password prompt followed, and the Ubuntu 20.04.6 LTS welcome banner and working shell confirmed that the password was accepted. The client warned that the session lacked post-quantum key exchange, and Ubuntu reported a failed release-metadata request. The session remained usable.
 
 ![OpenSSH first-connection prompts followed by an Ubuntu welcome banner and pwd result](images/ssh-session.png)
 
@@ -148,8 +152,6 @@ The archive warning about removing a leading slash describes how `tar` stores me
 ![TryHackMe marking all seven Bounty Hacker prompts correct with the answer text masked](images/room-questions.png)
 
 *The room accepted the service and account answers, the password, and both flags.*
-
-Unverified details include the original lab connection method, the FTP directory path or navigation beyond the listing, a separate local download of `task.txt`, independent verification of the SSH host-key fingerprint, and the cause of Hydra's connection error or any retry.
 
 ## Lessons learned and remediation
 
