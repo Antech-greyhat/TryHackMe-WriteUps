@@ -1,0 +1,8 @@
+{
+  "title": "Blaster",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/blaster",
+  "category": "Enumeration / Windows Privilege Escalation",
+  "status": "Documented",
+  "readme": "README.md"
+}
