@@ -31,15 +31,29 @@ The tool listed MD5 among the possible formats. An MD5 digest is 128 bits, commo
 
 ![hash-identifier listing MD5 as a possible match for a visible door reference](images/hash-identification.png)
 
-### Recover the inputs for two door hashes
+### Recover numeric inputs from door hashes
 
-I used John the Ripper to recover `8` from the first door hash and recovered `10` from a second one. John hashes candidate strings and compares the results with the captured digest. Both matches supported the hypothesis that the numbers were hashed as decimal text.
+I used John the Ripper to check the door references offline. The captured sessions show John matching `8`, `1`, and `2` by hashing candidates from `rockyou.txt` in its raw MD5 mode. My notes also record recovering `10` from a separate door hash. The matches supported the hypothesis that the references came from hashing the decimal digits.
+
+![John the Ripper recording raw MD5 matches for 8, 1, and 2](images/john-hash-recovery.png)
+
+### Generate hashes by hand
 
 I then used `md5sum` to generate digests by hand. The `-n` in `echo -n` suppresses the trailing newline, so `md5sum` receives just the characters I typed. A newline adds a byte and changes the digest. With the same input bytes, MD5 always returns the same digest.
 
+The longer terminal capture records several of my local checks, including recomputing the digest for `10`.
+
+![Terminal excerpt showing manual MD5 calculations for 2, 3, 5, and 10](images/manual-hash-checks.png)
+
 ### Reconsider the range and verify the result
 
-I started with higher values. My checks for `15` and `14` challenged the assumption that the pattern would continue past the visible doors. I changed direction and checked the lower boundary manually, comparing the browser responses one at a time. A boundary case returned an unlisted page containing the flag.
+I started with higher values. My checks for `15` and `14` challenged the assumption that the pattern would continue past the visible doors.
+
+![Terminal excerpt showing the digests I generated for 15, 14, and 13](images/higher-candidate-hashes.png)
+
+I changed direction and checked the lower boundary manually, comparing the browser responses one at a time. A boundary case returned an unlisted page containing the flag.
+
+![The unlisted browser page with the flag value and protected route segment covered](images/flag-page.png)
 
 I submitted the value from that page, and TryHackMe marked it correct.
 
@@ -53,7 +67,7 @@ For the references I examined, the small input space made the digests predictabl
 
 ## Lessons learned and conclusion
 
-I learned to test the reference format and the range of usable values as separate hypotheses. Two matching digests explained the observed format. The higher guesses showed why that evidence alone was insufficient to establish the range.
+I learned to test the reference format and the range of usable values as separate hypotheses. The matches explained the observed format. The higher guesses showed why that evidence alone was insufficient to establish the range.
 
 Boundary cases matter in an access-control review because they can reach records that tests following the visible navigation would miss. A regression test should check an allowed read and a denied read, including an unlisted object and a record at the edge of the expected ID range.
 
