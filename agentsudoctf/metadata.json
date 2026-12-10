@@ -1,0 +1,8 @@
+{
+  "title": "Agent Sudo",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/agentsudoctf",
+  "category": "Linux / Network Security",
+  "status": "Completed",
+  "readme": "README.md"
+}
