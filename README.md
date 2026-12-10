@@ -19,10 +19,11 @@ Each room has a walkthrough with the commands, evidence, and supporting resource
 
 | Room | Category | Status | Write-up |
 | --- | --- | :---: | --- |
-| Agent Sudo | Linux / Network Security | Completed | [Agent Sudo write-up](./agentsudoctf/README.md) |
+| Agent Sudo | Linux / Network Security | Documented | [Agent Sudo write-up](./agentsudoctf/README.md) |
 | Behind Every Door | Web Application Security | Documented | [Behind Every Door write-up](./Behind%20Every%20Door/README.md) |
 | Blaster | Enumeration / Windows Privilege Escalation | Documented | [Blaster write-up](./Blaster/README.md) |
 | Blue | Windows / SMB Security | Documented | [Blue write-up](./Blue/README.md) |
+| Bolt | Web security | Documented | [Bolt write-up](./Bolt/README.md) |
 | Bounty Hacker | Enumeration / Linux Privilege Escalation | Documented | [Bounty Hacker write-up](./cowboyhacker/README.md) |
 | Brute It | Enumeration / Password Cracking | Documented | [Brute It write-up](./bruteit/README.md) |
 | Crack the Hash Level 2 | Cryptography / Password Cracking | Documented | [Crack the Hash Level 2 write-up](./crash%20the%20hash2/README.md) |
