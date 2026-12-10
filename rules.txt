@@ -20,7 +20,7 @@ files the reader needs to follow the write-up.
 
 Include a metadata.json alongside the README.md for every new room. Use the
 official title and room URL. Choose a category that matches the walkthrough
-and a status that reflects the work, such as Documented or Completed.
+and set status to Documented.
 
 {
   "title": "Room Name",

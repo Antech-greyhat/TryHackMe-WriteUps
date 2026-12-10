@@ -1,0 +1,8 @@
+{
+  "title": "Bolt",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/bolt",
+  "category": "Web security",
+  "status": "Documented",
+  "readme": "README.md"
+}

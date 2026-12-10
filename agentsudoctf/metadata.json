@@ -3,6 +3,6 @@
   "platform": "TryHackMe",
   "roomUrl": "https://tryhackme.com/room/agentsudoctf",
   "category": "Linux / Network Security",
-  "status": "Completed",
+  "status": "Documented",
   "readme": "README.md"
 }
