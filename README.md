@@ -30,6 +30,7 @@ Each room has a walkthrough with the commands, evidence, and supporting resource
 | Letter | Open-source intelligence (OSINT) | Documented | [Letter write-up](./letter/README.md) |
 | OhSINT | Open-source intelligence (OSINT) | Documented | [OhSINT write-up](./ohsint/README.md) |
 | Open House | Open-source intelligence (OSINT) | Documented | [Open House write-up](./open%20house/README.md) |
+| Overpass | Web security / Linux privilege escalation | Completed | [Overpass write-up](./Overpass/README.md) |
 | Simple CTF | Linux / Web Application Security | Documented | [Simple CTF write-up](./Simple%20Ctf/README.md) |
 | The Brochure | Open-source intelligence (OSINT) | Documented | [The Brochure write-up](./The%20bronchure/README.md) |
 
