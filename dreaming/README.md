@@ -286,4 +286,4 @@ The redirect explained where to look after the default Apache page. File ownersh
 - Service detection and directory enumeration. [Nmap manual](https://nmap.org/book/man-version-detection.html) · [Gobuster](https://github.com/OJ/gobuster)
 - Upload controls and handling untrusted text in operating-system calls. [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) · [OWASP OS Command Injection Defense Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html)
 - Client password handling and the backup helper used in the room. [MySQL Reference Manual](https://dev.mysql.com/doc/refman/8.4/en/password-security-user.html) · [Python documentation for shutil.copy2](https://docs.python.org/3/library/shutil.html#shutil.copy2)
-- The supplied background reading included Dreaming write-ups from three collections. The command output and screenshots above come from my own session. [CyberSecFun](https://cybersecfun.pythonanywhere.com/) · [HumbleOp's WriteUps](https://github.com/HumbleOp/WriteUps) · [RootNotebook](https://rootnotebook.com/)
+
