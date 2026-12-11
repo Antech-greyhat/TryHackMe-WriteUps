@@ -1,0 +1,8 @@
+{
+  "title": "CyberHeroes",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/cyberheroes",
+  "category": "Web security / Authentication",
+  "status": "Documented",
+  "readme": "README.md"
+}
