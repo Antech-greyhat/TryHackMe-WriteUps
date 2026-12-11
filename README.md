@@ -28,6 +28,7 @@ Each room has a walkthrough with the commands, evidence, and supporting resource
 | Brute It | Enumeration / Password Cracking | Documented | [Brute It write-up](./bruteit/README.md) |
 | Corridor | Web security / Access control | Completed | [Corridor write-up](./corridor/README.md) |
 | Crack the Hash Level 2 | Cryptography / Password Cracking | Documented | [Crack the Hash Level 2 write-up](./crash%20the%20hash2/README.md) |
+| CyberHeroes | Web security / Authentication | Documented | [CyberHeroes write-up](./cyberheroes/README.md) |
 | Dreaming | Web application security / Linux permissions | Documented | [Dreaming write-up](./dreaming/README.md) |
 | Ice | Windows / Network Service Security | Documented | [Ice write-up](./Ice/README.md) |
 | Letter | Open-source intelligence (OSINT) | Documented | [Letter write-up](./letter/README.md) |
