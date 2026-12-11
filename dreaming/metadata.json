@@ -1,0 +1,8 @@
+{
+  "title": "Dreaming",
+  "platform": "TryHackMe",
+  "roomUrl": "https://tryhackme.com/room/dreaming",
+  "category": "Web application security / Linux permissions",
+  "status": "Documented",
+  "readme": "README.md"
+}
